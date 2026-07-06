@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import errorHandler from './src/middlewares/errorHandler.js';
-
+import projoectRoutes from './src/routes/project.routes.js';
 import authRoutes from './src/routes/auth.routes.js';
 import deviceRoutes from './src/routes/device.routes.js';
 // import projectRoutes from './src/routes/project.routes.js';
@@ -22,10 +22,8 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 // Routes
 app.use('/auth', authRoutes);
 app.use('/auth/device', deviceRoutes);
-// app.use('/projects', projectRoutes);
-// app.use('/projects', deployRoutes);   // e.g. POST /projects/:id/deploy
-// app.use('/projects', logsRoutes);     // e.g. GET  /projects/:id/logs
-// app.use('/projects', statsRoutes);    // e.g. GET  /projects/:id/stats
+app.use('/projects', projoectRoutes);
+
 
 // 404 handler — must come after all routes
 app.use((req, res) => {
